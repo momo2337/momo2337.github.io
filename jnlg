@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>广东江南理工高级技工学校</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#003366',
+            secondary: '#FF6600',
+            accent: '#0099CC',
+            dark: '#1E293B',
+            light: '#F8FAFC'
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .bg-gradient-blue {
+        background: linear-gradient(135deg, #003366 0%, #0099CC 100%);
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+    }
+@keyframes continuousScroll {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
+#enrollment-scroll {
+    animation: continuousScroll 20s linear infinite;
+}
+
+#enrollment-scroll:hover {
+    animation-play-state: paused;
+}
+
+.enrollment-item {
+    display: flex;
+    align-items: center;
+    padding: 2px 0;
+    white-space: nowrap;
+  }
+</style>
+
+</head>
+<body class="font-inter bg-light text-dark antialiased">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+    <div class="bg-primary/95 text-white shadow-md">
+      <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <img src="https://static.zhijiao.cn/upload/img/202401/d84df2437b422a7fbba8532822ed8959.jpg
+" alt="学校校徽" class="h-10 w-10 rounded-full">
+          <div>
+            <h1 class="text-xl font-bold">广东江南理工高级技工学校</h1>
+            <p class="text-xs opacity-80">Guangdong Jiangnan Institute of Technology</p>
+          </div>
+        </div>
+        
+        <!-- 桌面导航 -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="hover:text-secondary transition-colors duration-300 font-medium">首页</a>
+          <a href="#majors" class="hover:text-secondary transition-colors duration-300 font-medium">热门专业</a>
+          <a href="#departments" class="hover:text-secondary transition-colors duration-300 font-medium">院系设置</a>
+          <a href="#admissions" class="hover:text-secondary transition-colors duration-300 font-medium">招生计划</a>
+          <a href="#about" class="hover:text-secondary transition-colors duration-300 font-medium">学校概况</a>
+          <button id="query-btn" class="bg-secondary hover:bg-secondary/90 text-white px-4 py-2 rounded-md transition-all duration-300 shadow-md hover:shadow-lg">
+            <i class="fa fa-search mr-1"></i> 查询名额
+          </button>
+        </nav>
+        
+        <!-- 移动端菜单按钮 -->
+        <button id="mobile-menu-btn" class="md:hidden text-white text-xl">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white shadow-lg absolute w-full">
+      <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+        <a href="#home" class="py-2 hover:text-primary transition-colors duration-300 border-b border-gray-100">首页</a>
+        <a href="#majors" class="py-2 hover:text-primary transition-colors duration-300 border-b border-gray-100">热门专业</a>
+        <a href="#departments" class="py-2 hover:text-primary transition-colors duration-300 border-b border-gray-100">院系设置</a>
+        <a href="#admissions" class="py-2 hover:text-primary transition-colors duration-300 border-b border-gray-100">招生计划</a>
+        <a href="#about" class="py-2 hover:text-primary transition-colors duration-300">学校概况</a>
+        <button id="mobile-query-btn" class="bg-secondary hover:bg-secondary/90 text-white px-4 py-2 rounded-md transition-all duration-300 shadow-md hover:shadow-lg w-full">
+          <i class="fa fa-search mr-1"></i> 查询名额
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容 -->
+  <main>
+    <!-- 英雄区域 -->
+    <section id="home" class="relative pt-24 md:pt-0 h-screen flex items-center">
+      <div class="absolute inset-0 z-0">
+        <img src="https://ts1.tc.mm.bing.net/th/id/R-C.e1d5dce615c727dcb188ccf2aada2849?rik=FGr3EjHaASgkQg&riu=http%3a%2f%2fpic.tianjiaow.com%2fFszakA1I3dFADB6NA8AEvhN0tBkk&ehk=6MqPDuLvGqzv%2fOoXNjrxuo5Ce3YE5CYKqgUNQzt5Axc%3d&risl=&pid=ImgRaw&r=0
+" alt="学校校园风景" class="w-full h-full object-cover opacity-70">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/40"></div>
+      </div>
+      
+      <div class="container mx-auto px-4 z-10 text-white">
+        <div class="max-w-3xl">
+          <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight mb-4 text-shadow animate-fade-in">
+            广东江南理工高级技工学校
+          </h1>
+          <p class="text-[clamp(1rem,2vw,1.25rem)] mb-8 opacity-90 max-w-2xl">
+            国家重点技工学校，专注培养高素质技术技能人才，打造中国制造业脊梁
+          </p>
+          
+          <div class="flex flex-wrap gap-4 mb-10">
+            <a href="#admissions" class="bg-secondary hover:bg-secondary/90 text-white px-6 py-3 rounded-md transition-all duration-300 shadow-lg hover:shadow-xl font-medium">
+              <i class="fa fa-file-text-o mr-2"></i>了解招生
+            </a>
+            <a href="#departments" class="bg-white hover:bg-gray-100 text-primary px-6 py-3 rounded-md transition-all duration-300 shadow-lg hover:shadow-xl font-medium">
+              <i class="fa fa-building-o mr-2"></i>院系专业
+            </a>
+          </div>
+          
+          <!-- 招生信息卡片 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white/90 backdrop-blur-sm text-primary p-4 rounded-lg shadow-xl">
+              <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                  <i class="fa fa-graduation-cap text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">热门专业</h3>
+                  <p class="text-2xl font-bold text-primary">23+</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white/90 backdrop-blur-sm text-primary p-4 rounded-lg shadow-xl">
+              <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                  <i class="fa fa-users text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">招生计划</h3>
+                  <p class="text-2xl font-bold text-primary">2000+</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white/90 backdrop-blur-sm text-primary p-4 rounded-lg shadow-xl">
+              <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                  <i class="fa fa-sitemap text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-lg">院系设置</h3>
+                  <p class="text-2xl font-bold text-primary">6大系</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 向下滚动按钮 -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <a href="#countdown" class="text-white text-2xl opacity-80 hover:opacity-100 transition-opacity duration-300">
+          <i class="fa fa-angle-down"></i>
+        </a>
+      </div>
+    </section>
+
+<div class="bg-red-50 border-y border-primary/20 py-2 sticky top-[56px] z-40">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center space-x-3">
+            <span class="bg-red-500 text-white text-xs px-2 py-1 rounded flex items-center">
+                <i class="fa fa-clock-o mr-1 text-xs"></i> 实时报名动态
+            </span>
+            <div class="flex-1 h-8 overflow-hidden relative">
+                <div id="enrollment-scroll" class="absolute top-0 left-0 w-full">
+                    <!-- 动态生成的报名记录将显示在这里 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 主内容区域 -->
+<div class="container mx-auto px-4 py-8">
+    <!-- 查询区域 -->
+</div>
+    
+    <!-- 自主招生倒计时 -->
+    <section id="countdown" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4 ">自主招生名额查询</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">名额有限，先到先得，把握机会成就未来</p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-xl p-6 md:p-8 relative overflow-hidden">
+          <!-- 装饰元素 -->
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4 text-center">自主招生截止时间</h2>
+          <div class="absolute top-0 right-0 w-32 h-32 bg-secondary/10 rounded-full -mr-16 -mt-16"></div>
+          <div class="absolute bottom-0 left-0 w-24 h-24 bg-primary/10 rounded-full -ml-12 -mb-12"></div>
+          
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+  <div class="bg-primary/5 p-4 rounded-lg">
+    <div class="flex justify-center items-baseline">
+      <span id="days" class="text-4xl md:text-5xl font-bold text-primary">7</span>
+      <span class="text-countdown-red ml-2 text-4xl md:text-5xl font-bold text-primary">天</span>
+    </div>
+  </div>
+  <div class="bg-primary/5 p-4 rounded-lg">
+    <div class="flex justify-center items-baseline">
+      <span id="hours" class="text-4xl md:text-5xl font-bold text-primary">00</span>
+      <span class="text-countdown-red ml-2 text-4xl md:text-5xl font-bold text-primary">时</span>
+    </div>
+  </div>
+  <div class="bg-primary/5 p-4 rounded-lg">
+    <div class="flex justify-center items-baseline">
+      <span id="minutes" class="text-4xl md:text-5xl font-bold text-primary">00</span>
+      <span class="text-countdown-red ml-2 text-4xl md:text-5xl font-bold text-primary">分</span>
+    </div>
+  </div>
+  <div class="bg-primary/5 p-4 rounded-lg">
+    <div class="flex justify-center items-baseline">
+      <span id="seconds" class="text-4xl md:text-5xl font-bold text-primary">00</span>
+      <span class="text-countdown-red ml-2 text-4xl md:text-5xl font-bold text-primary">秒</span>
+    </div>
+  </div>
+</div>
+<div class="text-center bg-red-50 text-red-700 mt-4 font-bold text-lg md:text-xl py-2 rounded">
+  <i class="fa fa-exclamation-circle mr-2"></i> 自主招生即将截止，请尽快报名！
+</div>
+            
+            <div class="mt-8 text-center">
+              <p class="text-red-500 font-medium mb-4"></p>
+              
+              <!-- 名额查询栏 -->
+              <div class="bg-gray-50 p-6 rounded-lg max-w-2xl mx-auto">
+                <h3 class="text-xl font-bold text-primary mb-4">专业名额查询</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label for="department" class="block text-sm font-medium text-gray-700 mb-1">院系选择</label>
+                    <select id="department" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ">
+                      <option value="">请选择院系</option>
+                      <option value="智能制造系">智能制造系</option>
+                      <option value="信息设计系">信息设计系</option>
+                      <option value="经济管理系">经济管理系</option>
+                      <option value="公共服务系">公共服务系</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="major" class="block text-sm font-medium text-gray-700 mb-1">专业选择</label>
+                    <select id="major" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary ">
+                      <option value="">请先选择院系</option>
+                    </select>
+                  </div>
+                </div>
+                <button id="check-btn" class="w-full bg-primary hover:bg-primary/90 text-white py-2 rounded-md transition-all duration-300 shadow-md hover:shadow-lg font-medium">
+                  <i class="fa fa-search mr-1"></i> 查询名额
+                </button>
+              </div>
+            </div>
+    </div>
+  </div>
+</div>
+    </section>
+    
+    <!-- 热门专业 -->
+    <section id="majors" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">热门专业</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">我校开设23个热门专业，覆盖智能制造、信息技术、经济管理、公共服务等多个领域</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 专业卡片 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100">
+            <div class="h-48 overflow-hidden">
+              <img src="http://pic.tianjiaow.com/FgmRPoO-apvVvnC3oYw2Uby2PmFt" alt="汽车维修专业" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-primary">汽车维修</h3>
+                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">培养掌握汽车维修技术，具备汽车故障诊断、检测、维修等技能的高素质技术人才。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">计划人数: 50人</span>
+                <button class="text-primary hover:text-secondary transition-colors duration-300 text-sm font-medium">
+                  了解详情 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100">
+            <div class="h-48 overflow-hidden">
+              <img src="http://pic.tianjiaow.com/FjCXnsD2kZUNYy-Dd0ioNgyGaDHQ" alt="工业机器人应用与维护专业" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-primary">工业机器人应用与维护</h3>
+                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">培养掌握工业机器人技术基础理论和操作技能，能从事工业机器人编程、调试、维护的高素质人才。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">计划人数: 50人</span>
+                <button class="text-primary hover:text-secondary transition-colors duration-300 text-sm font-medium">
+                  了解详情 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://tse4-mm.cn.bing.net/th/id/OIP-C.qUc3WmZBuyA2SStDCRiNpQAAAA?rs=1&pid=ImgDetMain&cb=idpwebpc2" alt="计算机动画制作专业" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-primary">计算机动画制作</h3>
+                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">培养掌握动画设计与制作理论知识和专业技能，能从事动画制作、影视后期合成等工作的高素质人才。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">计划人数: 50人</span>
+                <button class="text-primary hover:text-secondary transition-colors duration-300 text-sm font-medium">
+                  了解详情 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://ts1.tc.mm.bing.net/th/id/R-C.9bc5cb96fc170732e7d86fbff7603acc?rik=5tfZS2b%2fB%2bgHRw&riu=http%3a%2f%2fpic.tianjiaow.com%2fFoe-jdtEEec-G3enMltza-6C4ULp&ehk=S0szNGofytkVwnsqPqXkuG7B7KqZGy%2fb7dwaJeujWCs%3d&risl=&pid=ImgRaw&r=0" alt="烹饪专业" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-primary">烹饪（中西式面点）</h3>
+                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">培养掌握中西式面点制作技术，具备创新和实践能力，能在餐饮行业从事面点制作的高素质技能人才。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">计划人数: 100人</span>
+                <button class="text-primary hover:text-secondary transition-colors duration-300 text-sm font-medium">
+                  了解详情 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://ts1.tc.mm.bing.net/th/id/R-C.cf1f606bbc60bc5fb4dc9f132b8a2f73?rik=ZEhgsP4EeWCG9g&riu=http%3a%2f%2fpic.tianjiaow.com%2fFpa_QXw1p7iDbFlzOsnAc6lY2QXf&ehk=3liRlTt%2fwbZAX3is5osIY68JuWOybJeRp%2bA%2bWe5bj0k%3d&risl=&pid=ImgRaw&r=0" alt="护理专业" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-primary">护理</h3>
+                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">培养掌握护理专业知识和技能，能在各级医疗、预防、保健机构从事护理工作的高素质技能型人才。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">计划人数: 100人</span>
+                <button class="text-primary hover:text-secondary transition-colors duration-300 text-sm font-medium">
+                  了解详情 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden card-hover border border-gray-100">
+            <div class="h-48 overflow-hidden">
+              <img src="https://xxjsx.nvu.edu.cn/uploadfile/2023/03/23/1679556708113560.png" alt="电子商务专业" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-3">
+                <h3 class="text-xl font-bold text-primary">电子商务</h3>
+                <span class="bg-red-100 text-red-800 text-xs font-medium px-2.5 py-0.5 rounded-full">热门</span>
+              </div>
+              <p class="text-gray-600 mb-4">培养掌握电子商务技术和运营管理知识，能从事网络营销、电子商务平台运营等工作的高素质人才。</p>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-500">计划人数: 100人</span>
+                <button class="text-primary hover:text-secondary transition-colors duration-300 text-sm font-medium">
+                  了解详情 <i class="fa fa-angle-right ml-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-10">
+          <a href="#departments" class="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-md transition-all duration-300 shadow-md hover:shadow-lg font-medium">
+            查看全部专业 <i class="fa fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 院系设置 -->
+    <section id="departments" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">院系设置</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">学校设有6大系，构建了以智能制造、信息技术为主体，经济管理和公共服务协调发展的专业体系</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- 智能制造系 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+            <div class="bg-primary text-white p-6">
+              <h3 class="text-xl font-bold flex items-center">
+                <i class="fa fa-cogs mr-3 text-2xl"></i> 智能制造系
+              </h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-600 mb-4">智能制造系是学校重点建设的院系之一，拥有先进的实训设备和优秀的教师团队，致力于培养智能制造领域的高素质技术技能人才。</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-car text-primary"></i>
+                  </div>
+                  <span>汽车维修</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-leaf text-primary"></i>
+                  </div>
+                  <span>新能源汽车检测与维修</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-road text-primary"></i>
+                  </div>
+                  <span>智能网联汽车技术应用</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-cog text-primary"></i>
+                  </div>
+                  <span>机电一体化技术</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-microchip text-primary"></i>
+                  </div>
+                  <span>电子技术应用</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-android text-primary"></i>
+                  </div>
+                  <span>工业机器人应用与维护</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-wifi text-primary"></i>
+                  </div>
+                  <span>移动通信技术</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 信息设计系 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+            <div class="bg-primary text-white p-6">
+              <h3 class="text-xl font-bold flex items-center">
+                <i class="fa fa-desktop mr-3 text-2xl"></i> 信息设计系
+              </h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-600 mb-4">信息设计系专注于培养信息技术与艺术设计相结合的复合型人才，拥有数字媒体技术、网络技术、艺术设计等多个专业方向。</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-paint-brush text-primary"></i>
+                  </div>
+                  <span>形象设计</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-server text-primary"></i>
+                  </div>
+                  <span>计算机网络应用</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-ad text-primary"></i>
+                  </div>
+                  <span>计算机广告制作</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-film text-primary"></i>
+                  </div>
+                  <span>计算机动画制作</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-building text-primary"></i>
+                  </div>
+                  <span>建筑装饰</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 经济管理系 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+            <div class="bg-primary text-white p-6">
+              <h3 class="text-xl font-bold flex items-center">
+                <i class="fa fa-line-chart mr-3 text-2xl"></i> 经济管理系
+              </h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-600 mb-4">经济管理系以培养具有创新精神和实践能力的高素质管理人才为目标，注重理论与实践相结合，为学生提供广阔的就业前景。</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-shopping-cart text-primary"></i>
+                  </div>
+                  <span>电子商务</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-gavel text-primary"></i>
+                  </div>
+                  <span>法律事务</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-globe text-primary"></i>
+                  </div>
+                  <span>新媒体以互联网应用</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-cutlery text-primary"></i>
+                  </div>
+                  <span>烹饪（中西式面点）</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-coffee text-primary"></i>
+                  </div>
+                  <span>烹饪（中式烹饪）</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 公共服务系 -->
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+            <div class="bg-primary text-white p-6">
+              <h3 class="text-xl font-bold flex items-center">
+                <i class="fa fa-users mr-3 text-2xl"></i> 公共服务系
+              </h3>
+            </div>
+            <div class="p-6">
+              <p class="text-gray-600 mb-4">公共服务系致力于培养服务于社会公共事业的高素质专业人才，为社会发展提供有力的人才支持。</p>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-child text-primary"></i>
+                  </div>
+                  <span>幼儿教育</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-heartbeat text-primary"></i>
+                  </div>
+                  <span>健康服务与管理</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-medkit text-primary"></i>
+                  </div>
+                  <span>药物制剂</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-music text-primary"></i>
+                  </div>
+                  <span>舞蹈表演</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-user-md text-primary"></i>
+                  </div>
+                  <span>护理</span>
+                </div>
+                <div class="bg-gray-50 p-3 rounded-lg flex items-center">
+                  <div class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
+                    <i class="fa fa-plane text-primary"></i>
+                  </div>
+                  <span>航空服务</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 招生计划 -->
+    <section id="admissions" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-12">
+          <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">招生计划</h2>
+          <p class="text-gray-600 max-w-2xl mx-auto">2025年我校计划招生2000人，涵盖多个专业领域，欢迎广大学生报考</p>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- 招生数据统计 -->
+          <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+            <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+              <i class="fa fa-bar-chart mr-2"></i> 各院系招生计划
+            </h3>
+            <div class="h-80">
+              <canvas id="admissionsChart"></canvas>
+            </div>
+          </div>
+          
+          <!-- 招生信息 -->
+          <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-100">
+            <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+              <i class="fa fa-info-circle mr-2"></i> 招生信息
+            </h3>
+            
+            <div class="space-y-4">
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-600">招生总人数</span>
+                  <span class="text-lg font-bold text-primary">2000人</span>
+                </div>
+              </div>
+              
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-600">自主招生人数</span>
+                  <span class="text-lg font-bold text-primary">1200人</span>
+                </div>
+              </div>
+              
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-600">中考统招人数</span>
+                  <span class="text-lg font-bold text-primary">800人</span>
+                </div>
+              </div>
+              
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-600">自主招生截止日期</span>
+                  <span class="text-lg font-bold text-primary">2025-07-11</span>
+                </div>
+              </div>
+              
+              <div class="bg-gray-50 p-4 rounded-lg">
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-600">中考统招分数线</span>
+                  <span class="text-lg font-bold text-primary">450分</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-6">
+              <a href="#" class="block w-full bg-primary hover:bg-primary/90 text-white text-center py-3 rounded-md transition-all duration-300 shadow-md hover:shadow-lg font-medium">
+                <i class="fa fa-download mr-1"></i> 下载招生手册
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 招生流程 -->
+        <div class="mt-16">
+          <h3 class="text-2xl font-bold text-primary mb-8 text-center">招生流程</h3>
+          
+          <div class="relative">
+            <!-- 连接线 -->
+            <div class="hidden md:block absolute left-1/2 top-10 bottom-10 w-1 bg-gray-200 transform -translate-x-1/2"></div>
+            
+            <div class="space-y-12">
+              <!-- 步骤1 -->
+              <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                  <h4 class="text-xl font-bold text-primary mb-2">网上报名</h4>
+                  <p class="text-gray-600">登录学校官网或指定报名平台，填写个人信息并提交报名申请</p>
+                </div>
+                <div class="z-10 flex items-center justify-center w-16 h-16 bg-primary rounded-full text-white text-2xl font-bold">
+                  1
+                </div>
+                <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600"><i class="fa fa-calendar-o mr-2"></i> 报名时间：2025年3月1日-6月30日</p>
+                    <p class="text-gray-600 mt-2"><i class="fa fa-link mr-2"></i> 报名网址：www.gdjnlg.com/zhaosheng</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 步骤2 -->
+              <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 md:order-1 md:ml-auto">
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600"><i class="fa fa-calendar-o mr-2"></i> 测试时间：自主招生批次每周六、日</p>
+                    <p class="text-gray-600 mt-2"><i class="fa fa-map-marker mr-2"></i> 测试地点：学校招生办公室</p>
+                  </div>
+                </div>
+                <div class="z-10 flex items-center justify-center w-16 h-16 bg-primary rounded-full text-white text-2xl font-bold">
+                  2
+                </div>
+                <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                  <h4 class="text-xl font-bold text-primary mb-2">综合测试</h4>
+                  <p class="text-gray-600">参加学校组织的综合测试，包括笔试和面试，测试学生的综合素质和专业潜力</p>
+                </div>
+              </div>
+              
+              <!-- 步骤3 -->
+              <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                  <h4 class="text-xl font-bold text-primary mb-2">录取通知</h4>
+                  <p class="text-gray-600">学校根据综合测试成绩和招生计划，确定录取名单并发送录取通知书</p>
+                </div>
+                <div class="z-10 flex items-center justify-center w-16 h-16 bg-primary rounded-full text-white text-2xl font-bold">
+                  3
+                </div>
+                <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600"><i class="fa fa-calendar-o mr-2"></i> 通知时间：自主招生批次测试后5个工作日内</p>
+                    <p class="text-gray-600 mt-2"><i class="fa fa-envelope-o mr-2"></i> 通知方式：短信、邮件、官网公示</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- 步骤4 -->
+              <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 md:order-1 md:ml-auto">
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600"><i class="fa fa-calendar-o mr-2"></i> 缴费时间：收到录取通知后7个工作日内</p>
+                    <p class="text-gray-600 mt-2"><i class="fa fa-credit-card mr-2"></i> 缴费方式：线上缴费、银行转账</p>
+                  </div>
+                </div>
+                <div class="z-10 flex items-center justify-center w-16 h-16 bg-primary rounded-full text-white text-2xl font-bold">
+                  4
+                </div>
+                <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                  <h4 class="text-xl font-bold text-primary mb-2">缴纳学费</h4>
+                  <p class="text-gray-600">被录取的学生需在规定时间内缴纳学费，确认入学资格</p>
+                </div>
+              </div>
+              
+              <!-- 步骤5 -->
+              <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                  <h4 class="text-xl font-bold text-primary mb-2">注册入学</h4>
+                  <p class="text-gray-600">按学校规定时间携带相关材料到学校办理入学手续，正式成为我校学生</p>
+                </div>
+                <div class="z-10 flex items-center justify-center w-16 h-16 bg-primary rounded-full text-white text-2xl font-bold">
+                  5
+                </div>
+                <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+                  <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="text-gray-600"><i class="fa fa-calendar-o mr-2"></i> 入学时间：2025年9月1日</p>
+                    <p class="text-gray-600 mt-2"><i class="fa fa-check-circle-o mr-2"></i> 需携带材料：录取通知书、身份证、户口本、证件照等</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 学校概况 -->
+    <section id="about" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-primary mb-4">学校概况</h2>
+            <p class="text-gray-600 mb-4">广东江南理工高级技工学校创办于1995年，是经广东省人力资源和社会保障厅批准成立的一所全日制高级技工学校，是广东省重点技工学校、国家高技能人才培养示范基地。</p>
+            <p class="text-gray-600 mb-4">学校占地面积300亩，建筑面积8万平方米，现有在校生6000余人，教职工300余人，其中高级职称教师占30%，双师型教师占60%。</p>
+            <p class="text-gray-600 mb-6">学校秉承"厚德精技，知行合一"的校训，坚持"以服务为宗旨，以就业为导向，以质量为核心"的办学理念，致力于培养适应经济社会发展需要的高素质技术技能人才。</p>
+            
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div class="bg-white p-4 rounded-lg shadow-md">
+                <div class="text-3xl font-bold text-primary mb-1">27</div>
+                <div class="text-gray-600">专业数量</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg shadow-md">
+                <div class="text-3xl font-bold text-primary mb-1">6000+</div>
+                <div class="text-gray-600">在校学生</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg shadow-md">
+                <div class="text-3xl font-bold text-primary mb-1">300+</div>
+                <div class="text-gray-600">教职员工</div>
+              </div>
+              <div class="bg-white p-4 rounded-lg shadow-md">
+                <div class="text-3xl font-bold text-primary mb-1">98%</div>
+                <div class="text-gray-600">就业率</div>
+              </div>
+            </div>
+            
+            <a href="#" class="inline-flex items-center justify-center bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-md transition-all duration-300 shadow-md hover:shadow-lg font-medium">
+              了解更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+          
+          <div class="relative">
+            <img src="https://tse2-mm.cn.bing.net/th/id/OIP-C.-tYtVxj0NlSqTVXlxBRQvQHaGQ?rs=1&pid=ImgDetMain&cb=idpwebpc2" alt="学校教学楼" class="w-full h-auto rounded-xl shadow-lg">
+            <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-lg shadow-lg max-w-xs">
+              <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                  <i class="fa fa-trophy text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-primary">荣誉称号</h4>
+                  <p class="text-sm text-gray-600">国家重点技工学校</p>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -top-6 -right-6 bg-white p-4 rounded-lg shadow-lg max-w-xs">
+              <div class="flex items-center">
+                <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                  <i class="fa fa-map-marker text-primary text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-primary">学校地址</h4>
+                  <p class="text-sm text-gray-600">广东省广州市白云区江高镇</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <!-- 页脚 -->
+  <footer class="bg-primary text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-6">
+            <img src="https://static.zhijiao.cn/upload/img/202401/d84df2437b422a7fbba8532822ed8959.jpg" alt="学校校徽" class="h-10 w-10 rounded-full">
+            <div>
+              <h3 class="text-xl font-bold">广东江南理工高级技工学校</h3>
+              <p class="text-xs opacity-80">Guangdong Jiangnan Institute of Technology</p>
+            </div>
+          </div>
+          <p class="text-gray-300 mb-6">国家重点技工学校，专注培养高素质技术技能人才，打造中国制造业脊梁</p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors duration-300">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors duration-300">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors duration-300">
+              <i class="fa fa-qq"></i>
+            </a>
+            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-secondary transition-colors duration-300">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6">快速链接</h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center">
+              <i class="fa fa-angle-right mr-2"></i> 首页
+            </a></li>
+            <li><a href="#majors" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center">
+              <i class="fa fa-angle-right mr-2"></i> 热门专业
+            </a></li>
+            <li><a href="#departments" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center">
+              <i class="fa fa-angle-right mr-2"></i> 院系设置
+            </a></li>
+            <li><a href="#admissions" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center">
+              <i class="fa fa-angle-right mr-2"></i> 招生计划
+            </a></li>
+            <li><a href="#about" class="text-gray-300 hover:text-white transition-colors duration-300 flex items-center">
+              <i class="fa fa-angle-right mr-2"></i> 学校概况
+            </a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6">联系我们</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker mt-1 mr-3 text-secondary"></i>
+              <span class="text-gray-300">广东省广州市白云区江高镇新楼路31号</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone mr-3 text-secondary"></i>
+              <span class="text-gray-300">19355190630</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope-o mr-3 text-secondary"></i>
+              <span class="text-gray-300">zhaosheng@gdjnlg.com</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-clock-o mr-3 text-secondary"></i>
+              <span class="text-gray-300">周一至周五: 8:00-17:30</span>
+            </li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6">关注我们</h4>
+          <p class="text-gray-300 mb-4">扫描二维码，关注学校公众号，获取最新招生信息</p>
+          <div class="bg-white p-2 inline-block rounded-lg">
+            <img src="file:///C:/Users/Administrator/Desktop/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250410152047.jpg" alt="学校公众号二维码" class="w-32 h-32">
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-white/10 pt-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 广东江南理工高级技工学校 版权所有</p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors duration-300">隐私政策</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors duration-300">使用条款</a>
+            <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors duration-300">网站地图</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- 名额查询模态框 -->
+  <div id="query-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+  <div class="relative bg-white rounded-xl shadow-2xl max-w-lg w-full mx-4 overflow-hidden transform transition-all duration-300 scale-95 opacity-0" id="modal-content">
+    <div class="bg-primary text-white p-6 flex justify-between items-center">
+      <h3 class="text-xl font-bold">专业名额查询</h3>
+      <button id="close-modal" class="text-white hover:text-gray-200 transition-colors duration-300">
+        <i class="fa fa-times text-xl"></i>
+      </button>
+    </div>
+    <div class="p-6">
+      <div class="mb-6">
+        <h4 class="text-lg font-bold text-primary mb-4" id="major-name">汽车维修</h4>
+
+        
+        <div class="flex justify-between mb-2">
+          <span class="text-gray-600">计划招生人数</span>
+          <span class="font-bold text-primary" id="planned-number">50名</span>
+        </div>
+        <div class="flex justify-between mb-2">
+          <span class="text-gray-600">已报名人数</span>
+          <span class="font-bold text-primary" id="enrolled-number">48名</span>
+        </div>
+        <div class="flex justify-between mb-2">
+          <span class="text-gray-600">剩余名额</span>
+          <span class="font-bold text-red-500" id="remaining-number">2名</span>
+        </div>
+        <div class="mb-4">
+          <span class="text-sm text-gray-500">名额进度</span>
+          <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+            <div class="bg-red-500 h-2.5 rounded-full" id="progress-bar" style="width: 96%"></div>
+          </div>
+        </div>
+        <p class="text-red-500 text-sm font-medium">
+          <i class="fa fa-exclamation-circle mr-1"></i> 该专业名额即将报满，请尽快报名！
+        </p>
+      </div>
+<!-- 新增的专业介绍部分 -->
+        <div class="bg-gray-50 p-4 rounded-lg mb-4">
+          <h5 class="font-bold text-gray-700 mb-2">专业介绍</h5>
+          <p class="text-gray-600 text-sm" id="major-description">
+            本专业培养掌握汽车维修技术，具备汽车故障诊断、检测、维修等技能的高素质技术人才。
+          </p>
+        </div>
+      
+      <div class="grid grid-cols-2 gap-4">
+        <button id="close-query-btn" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-md transition-all duration-300 font-medium">
+          关闭
+        </button>
+        <button class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-md transition-all duration-300 font-medium">
+          <i class="fa fa-pencil mr-1"></i> 立即报名
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  
+  <script>
+const majors = [
+    "计算机网络应用", "工业机器人", "计算机网络应用", "电子技术应用", 
+    "电子商务", "护理", "计算机广告制作", "法律事务", "新能源汽车检测与维修", "幼儿教育"
+];
+
+const schools = [
+    "135****0630", "193****3115", "133****3125", "134****1203", 
+    "136****5731", "185****6457", "136****2554", "159****3802", "133****0758", "135****3017"
+];
+
+const names = [
+    "张*酷", "李*旭", "王*", "赵*苏", "杨*诗", "孙*重", "周*万", "吴*", 
+    "郑*贤", "王*洋", "冯*泽", "陈*桁", "褚*旺", "卫*曜"
+];
+
+function generateEnrollmentRecords(count = 10) {
+    let records = '';
+    for (let i = 0; i < count; i++) {
+        const name = names[Math.floor(Math.random() * names.length)];
+        const school = schools[Math.floor(Math.random() * schools.length)];
+        const major = majors[Math.floor(Math.random() * majors.length)];
+        const remaining = Math.floor(Math.random() * 3) + 3;
+        
+        // 根据剩余名额设置颜色
+       const statusClass = 'bg-warning text-red-600 font-bold text-xs px-1.5 py-0.5 rounded';
+        
+        records += `
+            <div class="enrollment-item text-sm text-blue-800">
+                <span class="mr-2">${Math.floor(Math.random() * 30)}分钟前</span>
+                <span class="mr-2">${name}</span>
+                <span class="font-medium mr-2">${school}</span>
+                <span class="text-green-600 mr-2">已报名</span>
+                <span class="mr-2">${major}</span>
+                <span class="${statusClass}">剩余: ${remaining}</span>
+            </div>
+        `;
+    }
+    return records;
+}
+
+// 初始化滚动内容（创建两份相同内容实现无缝滚动）
+function initScrollingRecords() {
+    const scrollContainer = document.getElementById('enrollment-scroll');
+    const records = generateEnrollmentRecords(5); // 生成5条记录
+    scrollContainer.innerHTML = records + records; // 复制一份实现无缝循环
+}
+
+// 页面加载后初始化
+window.addEventListener('DOMContentLoaded', initScrollingRecords);
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-primary/95', 'shadow-md');
+        navbar.classList.remove('bg-transparent');
+      } else {
+        navbar.classList.remove('bg-primary/95', 'shadow-md');
+        navbar.classList.add('bg-transparent');
+      }
+    });
+    
+    // 移动端菜单
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+      if (mobileMenu.classList.contains('hidden')) {
+        mobileMenuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+      } else {
+        mobileMenuBtn.innerHTML = '<i class="fa fa-times"></i>';
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          
+          // 关闭移动端菜单
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.innerHTML = '<i class="fa fa-bars"></i>';
+          }
+        }
+      });
+    });
+    
+    // 倒计时功能
+    function updateCountdown() {
+      const endDate = new Date('2025-08-30T23:59:59').getTime();
+      const now = new Date().getTime();
+      const distance = endDate - now;
+ 
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      
+      document.getElementById('days').innerText = days;
+      document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+      document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+      document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+      
+      if (distance < 0) {
+        clearInterval(countdownTimer);
+        document.getElementById('days').innerText = '00';
+        document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00';
+        document.getElementById('seconds').innerText = '00';
+      }
+    }
+    
+    const countdownTimer = setInterval(updateCountdown, 1000);
+    updateCountdown();
+    
+    // 院系和专业联动
+    const departmentSelect = document.getElementById('department');
+    const majorSelect = document.getElementById('major');
+    
+    const majorsByDepartment = {
+      '智能制造系': ['汽车维修', '新能源汽车检测与维修', '智能网联汽车技术应用', '机电一体化技术', '电子技术应用', '工业机器人应用与维护', '移动通信技术'],
+      '信息设计系': ['形象设计', '计算机网络应用', '计算机广告制作', '计算机动画制作', '建筑装饰'],
+      '经济管理系': ['电子商务', '法律事务', '新媒体以互联网应用', '烹饪（中西式面点）', '烹饪（中式烹饪）'],
+      '公共服务系': ['幼儿教育', '健康服务与管理', '药物制剂', '舞蹈表演', '护理', '航空服务']
+    };
+    
+    departmentSelect.addEventListener('change', function() {
+      const department = this.value;
+      majorSelect.innerHTML = '<option value="">请选择专业</option>';
+      
+      if (department) {
+        majorsByDepartment[department].forEach(major => {
+          const option = document.createElement('option');
+          option.value = major;
+          option.textContent = major;
+          majorSelect.appendChild(option);
+        });
+      }
+    });
+    
+    // 招生计划图表
+    const ctx = document.getElementById('admissionsChart').getContext('2d');
+    const admissionsChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['智能制造系', '信息设计系', '经济管理系', '公共服务系'],
+        datasets: [{
+          label: '计划招生人数',
+          data: [350, 250, 400, 600],
+          backgroundColor: [
+            'rgba(0, 51, 102, 0.8)',
+            'rgba(0, 153, 204, 0.8)',
+            'rgba(255, 102, 0, 0.8)',
+            'rgba(102, 153, 204, 0.8)'
+          ],
+          borderColor: [
+            'rgba(0, 51, 102, 1)',
+            'rgba(0, 153, 204, 1)',
+            'rgba(255, 102, 0, 1)',
+            'rgba(102, 153, 204, 1)'
+          ],
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: '人数'
+            }
+          }
+        }
+      }
+    });
+    
+    // 名额查询模态框
+    const queryBtn = document.getElementById('query-btn');
+    const mobileQueryBtn = document.getElementById('mobile-query-btn');
+    const checkBtn = document.getElementById('check-btn');
+    const queryModal = document.getElementById('query-modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeModal = document.getElementById('close-modal');
+    const closeQueryBtn = document.getElementById('close-query-btn');
+    
+    function openModal() {
+      queryModal.classList.remove('hidden');
+      setTimeout(() => {
+        modalContent.classList.remove('scale-95', 'opacity-0');
+        modalContent.classList.add('scale-100', 'opacity-100');
+      }, 10);
+    }
+    
+    function closeModalFunc() {
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        queryModal.classList.add('hidden');
+      }, 300);
+    }
+    
+    queryBtn.addEventListener('click', openModal);
+    mobileQueryBtn.addEventListener('click', openModal);
+    closeModal.addEventListener('click', closeModalFunc);
+    closeQueryBtn.addEventListener('click', closeModalFunc);
+    
+    queryModal.addEventListener('click', function(e) {
+      if (e.target === queryModal) {
+        closeModalFunc();
+      }
+    });
+    
+    // 专业查询
+    checkBtn.addEventListener('click', function() {
+      const department = departmentSelect.value;
+      const major = majorSelect.value;
+      
+      if (!department || !major) {
+        alert('请选择院系和专业');
+        return;
+      }
+      
+const majorDescriptions = {
+    '汽车维修': '本专业培养掌握汽车维修技术的基本理论和专业技能，能从事汽车检测、维修、保养等工作的高素质技能型人才。学生将学习汽车发动机、底盘、电气设备等方面的维修技术，具备汽车故障诊断与排除能力。',
+    '新能源汽车检测与维修': '本专业面向新能源汽车行业，培养掌握新能源汽车结构原理、检测维修技术等专业知识，能从事新能源汽车检测、维修、售后服务等工作的技术技能人才。学生将学习新能源汽车高压安全、动力电池管理、驱动电机控制等核心技术。',
+    '工业机器人应用与维护': '本专业培养掌握工业机器人技术的基本理论和专业技能，能从事工业机器人的编程、调试、维护、销售及工业自动化生产线改造等工作的高素质技能型人才。核心课程包括工业机器人编程与操作、工业机器人工作站系统集成、工业机器人维护与保养等。',
+    '计算机动画制作': '本专业培养掌握计算机动画设计与制作的基本理论和专业技能，能从事动画设计、动画制作、影视后期合成等工作的高素质技能型人才。学生将学习动画基础、二维动画制作、三维动画制作、影视后期合成等课程。',
+    '电子商务': '本专业培养掌握电子商务专业知识和技能，能从事网络营销、电子商务运营、跨境电商等工作的高素质技能型人才。学生将学习电子商务概论、网络营销、电子商务运营管理、跨境电子商务实务等课程。',
+    '护理': '本专业培养掌握护理专业的基本理论和专业技能，能从事临床护理、社区护理、预防保健等工作的高素质技能型人才。学生将学习基础医学、临床医学、护理学基础、内科护理学、外科护理学、妇产科护理学、儿科护理学等课程。',
+    '机电一体化技术': '本专业培养德、智、体、美、劳全面发展，掌握机械技术和电气技术的基本理论和专业技能，能从事机电一体化设备的安装、调试、维修、管理等工作的高素质技能型人才。学生将学习机械制图、电工电子技术、PLC控制技术、工业机器人应用等课程。',
+    '电子技术应用': '本专业培养掌握电子技术的基本理论和专业技能，能从事电子产品制造、调试、检测、维修及电子设备的安装、运行、维护等工作的高素质技能型人才。学生将学习电子电路分析与实践、单片机应用技术、电子产品生产工艺等课程。',
+    '移动通信技术': '本专业培养掌握移动通信技术的基本理论和专业技能，能从事移动通信设备的安装、调试、维护、优化及移动通信网络规划、设计等工作的高素质技能型人才。学生将学习通信原理、移动通信技术、4G/5G网络优化等课程。',
+    '形象设计': '本专业培养具有形象设计系统理论和技能，能从事美容美发、化妆造型、服装设计等工作的高素质技能型人才。学生将学习美容护肤技术、化妆造型艺术、美发设计与修剪、形象设计综合实训等课程。',
+    '计算机网络应用': '本专业培养掌握计算机网络技术的基本理论和专业技能，能从事计算机网络规划、建设、管理、维护及网络应用开发等工作的高素质技能型人才。学生将学习网络操作系统、网络设备配置与管理、网络安全技术、网站建设与维护等课程。',
+    '计算机广告制作': '本专业培养掌握计算机广告设计与制作的基本理论和专业技能，能从事广告策划、广告设计、广告制作等工作的高素质技能型人才。学生将学习广告创意与策划、图形图像处理、广告设计与制作、网页设计等课程。',
+    '建筑装饰': '本专业培养掌握建筑装饰设计与施工的基本理论和专业技能，能从事建筑装饰设计、建筑装饰施工管理等工作的高素质技能型人才。学生将学习建筑制图、建筑装饰材料、建筑装饰设计、建筑装饰施工技术等课程。',
+    '法律事务': '本专业培养掌握法律基础知识和实务技能，能从事司法助理、法律服务、行政执法等工作的高素质技能型人才。学生将学习宪法、刑法、民法、经济法、法律文书写作、司法实务等课程。',
+    '新媒体以互联网应用': '本专业培养掌握新媒体技术和互联网应用的基本理论和专业技能，能从事新媒体运营、网络推广、新媒体产品设计等工作的高素质技能型人才。学生将学习新媒体概论、新媒体营销、新媒体文案创作、新媒体设计与制作等课程。',
+    '烹饪（中西式面点）': '本专业培养掌握中西式面点制作技术的基本理论和专业技能，能从事中西式面点制作、烘焙食品加工等工作的高素质技能型人才。学生将学习面点工艺学、烘焙工艺学、中西式面点制作技术、食品营养与卫生等课程。',
+    '烹饪（中式烹饪）': '本专业培养掌握中式烹饪技术的基本理论和专业技能，能从事中式菜肴制作、厨房管理等工作的高素质技能型人才。学生将学习中式烹饪工艺学、中式菜肴制作技术、烹饪原料学、食品营养与卫生等课程。',
+    '幼儿教育': '本专业培养掌握幼儿教育基本理论、专业知识和技能，能从事幼儿园教育教学、保育及管理等工作的高素质技能型人才。学生将学习幼儿心理学、幼儿教育学、幼儿卫生保健、幼儿园活动设计与指导、乐理与视唱练耳等课程。',
+    '健康服务与管理': '本专业培养掌握健康服务与管理的基本理论和专业技能，能从事健康管理、健康咨询、健康服务等工作的高素质技能型人才。学生将学习健康管理学、健康营养学、健康心理学、健康评估、健康服务营销等课程。',
+    '药物制剂': '本专业培养掌握药物制剂技术的基本理论和专业技能，能从事药物制剂生产、质量控制、药品经营等工作的高素质技能型人才。学生将学习药剂学、药物化学、药物分析、药事管理与法规、制药工艺与设备等课程。',
+    '舞蹈表演': '本专业培养掌握舞蹈表演的基本理论和专业技能，能从事舞蹈表演、舞蹈教学、舞蹈编导等工作的高素质技能型人才。学生将学习舞蹈基本功训练、民族民间舞、舞蹈剧目、舞蹈编导、舞蹈教学法等课程。',
+    '航空服务': '本专业培养掌握航空服务的基本理论和专业技能，能从事民航乘务、民航安检、机场地勤等工作的高素质技能型人才。学生将学习民航概论、民航服务礼仪、民航客运服务、民航安全检查、航空英语等课程。',
+    '智能网联汽车技术应用': '本专业培养适应智能网联汽车行业发展需要，掌握智能网联汽车技术的基本理论和专业技能，能从事智能网联汽车生产、检测、调试、技术服务等工作的高素质技术技能人才。核心课程包括智能网联汽车传感器技术、车载网络技术、自动驾驶技术等。',
+    };
+
+      // 更新模态框内容
+      document.getElementById('major-name').textContent = major;
+      document.getElementById('major-description').textContent = majorDescriptions[major] || '该专业培养适应行业发展需求的高素质技术技能人才。';
+      
+      // 根据专业设置不同的计划人数和剩余名额
+      const plannedNumbers = {
+        '汽车维修': 50,
+        '新能源汽车检测与维修': 100,
+        '智能网联汽车技术应用': 50,
+        '机电一体化技术': 100,
+        '电子技术应用': 50,
+        '工业机器人应用与维护': 50,
+        '移动通信技术': 50,
+        '形象设计': 100,
+        '计算机网络应用': 50,
+        '计算机广告制作': 50,
+        '计算机动画制作': 50,
+        '建筑装饰': 50,
+        '电子商务': 100,
+        '法律事务': 50,
+        '新媒体以互联网应用': 50,
+        '烹饪（中西式面点）': 100,
+        '烹饪（中式烹饪）': 50,
+        '幼儿教育': 50,
+        '健康服务与管理': 50,
+        '药物制剂': 100,
+        '舞蹈表演': 50,
+        '护理': 100,
+        '航空服务': 100
+      };
+      
+      const planned = plannedNumbers[major] || 50;
+      const remaining = Math.ceil(planned * 0.05); // 所有专业剩余5%
+      const enrolled = planned - remaining;
+      const progress = Math.round((enrolled / planned) * 100);
+      
+      document.getElementById('planned-number').textContent = `${planned}名`;
+      document.getElementById('enrolled-number').textContent = `${enrolled}名`;
+      document.getElementById('remaining-number').textContent = `${remaining}名`;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      
+      openModal();
+    });
+    
+    // 初始化导航栏样式
+    window.dispatchEvent(new Event('scroll'));
+  </script>
+</body>
+</html>
+    
